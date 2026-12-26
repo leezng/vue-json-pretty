@@ -33,7 +33,7 @@ export function jsonFlatten(
   data: JSONDataType,
   path = 'root',
   level = 0,
-  options?: JSONFlattenOptions,
+  options?: Partial<JSONFlattenOptions> & { sortKeys?: boolean },
 ): JSONFlattenReturnType[] {
   const {
     key,
@@ -41,7 +41,8 @@ export function jsonFlatten(
     type = 'content',
     showComma = false,
     length = 1,
-  } = options || ({} as JSONFlattenOptions);
+    sortKeys = false,
+  } = options || {};
   const dataType = getDataType(data);
 
   if (dataType === 'array') {
@@ -49,6 +50,7 @@ export function jsonFlatten(
       (data as JSONDataType[]).map((item, idx, arr) =>
         jsonFlatten(item, `${path}[${idx}]`, level + 1, {
           index: idx,
+          sortKeys,
           showComma: idx !== arr.length - 1,
           length,
           type,
@@ -72,6 +74,7 @@ export function jsonFlatten(
     );
   } else if (dataType === 'object') {
     const keys = Object.keys(data as Record<string, JSONDataType>);
+    if (sortKeys) keys.sort();
     const inner = arrFlat(
       keys.map((objKey, idx, arr) =>
         jsonFlatten(
@@ -80,6 +83,7 @@ export function jsonFlatten(
           level + 1,
           {
             key: objKey,
+            sortKeys,
             showComma: idx !== arr.length - 1,
             length,
             type,

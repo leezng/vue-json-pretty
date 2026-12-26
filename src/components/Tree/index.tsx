@@ -18,6 +18,7 @@ export default defineComponent({
 
   props: {
     ...treeNodePropsPass,
+    sortKeys: Boolean,
     collapsedNodeLength: {
       type: Number,
       default: Infinity,
@@ -109,7 +110,9 @@ export default defineComponent({
   setup(props, { emit, slots, expose }) {
     const treeRef = ref<HTMLElement>();
 
-    const originFlatData = computed(() => jsonFlatten(props.data, props.rootPath));
+    const originFlatData = computed(() =>
+      jsonFlatten(props.data, props.rootPath, 0, { sortKeys: props.sortKeys }),
+    );
 
     // ── Search state ──
     const searchMatchInfo = reactive({
