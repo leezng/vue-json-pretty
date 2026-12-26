@@ -113,6 +113,7 @@ plugins: [
 | indent                   | JSON indent                                                                                                             | number                                         | 2       |
 | collapsedNodeLength      | Objects or arrays which length is greater than this threshold will be collapsed                                         | number                                         | -       |
 | deep                     | Paths greater than this depth will be collapsed                                                                         | number                                         | -       |
+| pathCollapsible          | Collapse matching objects or arrays in addition to the depth and length rules. Replace the callback to update the tree. | (node: NodeData) => boolean                    | () => false |
 | showLength               | Show the length when collapsed                                                                                          | boolean                                        | false   |
 | showLine                 | Show the line                                                                                                           | boolean                                        | true    |
 | showLineNumber           | Show the line number                                                                                                    | boolean                                        | false   |
