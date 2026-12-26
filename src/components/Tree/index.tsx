@@ -636,6 +636,16 @@ export default defineComponent({
       },
     );
 
+    watch(
+      () => props.pathCollapsible,
+      () => {
+        // Keep matches visible until the search is cleared.
+        if (!props.search?.trim()) {
+          state.hiddenPaths = initHiddenPaths(props.deep, props.collapsedNodeLength);
+        }
+      },
+    );
+
     // ── Search: auto-expand ancestors of matched paths ──
     watch(
       () => props.search,

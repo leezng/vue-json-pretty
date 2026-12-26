@@ -16,6 +16,7 @@
 | indent                   | 缩进                                            | number                                         | 2             |
 | collapsedNodeLength      | 长度大于此阈值的对象或数组将被折叠              | number                                         | Infinity      |
 | deep                     | 深度，大于该深度的节点将被折叠                  | number                                         | Infinity      |
+| pathCollapsible          | 除深度和长度规则外，折叠回调返回 true 的对象或数组。替换回调可更新树。 | (node: NodeData) => boolean                    | () => false   |
 | showLength               | 在数据折叠的时候展示长度                        | boolean                                        | false         |
 | showLine                 | 展示标识线                                      | boolean                                        | true          |
 | showLineNumber           | 展示行计数                                      | boolean                                        | false         |
