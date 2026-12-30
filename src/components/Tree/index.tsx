@@ -313,15 +313,22 @@ export default defineComponent({
       });
     });
 
-    const initHiddenPaths = (deep: number, collapsedNodeLength: number) => {
+    let manualCollapse = new Map<string, boolean>();
+
+    const initHiddenPaths = (
+      deep: number,
+      collapsedNodeLength: number,
+      previous?: ReadonlyMap<string, boolean>,
+    ) => {
+      // Keep user choices across edits only for paths that are still containers.
+      manualCollapse = new Map();
       return originFlatData.value.reduce((acc, item) => {
         const doCollapse = item.level >= deep || item.length >= collapsedNodeLength;
         const pathComparison = props.pathCollapsible?.(item as NodeDataType);
-        if (
-          (item.type === 'objectStart' || item.type === 'arrayStart') &&
-          (doCollapse || pathComparison)
-        ) {
-          acc[item.path] = 1;
+        if (item.type === 'objectStart' || item.type === 'arrayStart') {
+          const manual = previous?.get(item.path);
+          if (manual !== undefined) manualCollapse.set(item.path, manual);
+          if (manual ?? (doCollapse || pathComparison)) acc[item.path] = 1;
         }
         return acc;
       }, {} as Record<string, 1>);
@@ -563,6 +570,7 @@ export default defineComponent({
     };
 
     const updateCollapsedPaths = (collapsed: boolean, path: string) => {
+      manualCollapse.set(path, collapsed);
       if (collapsed) {
         state.hiddenPaths = {
           ...state.hiddenPaths,
@@ -621,6 +629,13 @@ export default defineComponent({
         }
       },
     );
+
+    watch(originFlatData, () => {
+      // A search can now match a previously collapsed branch.
+      state.hiddenPaths = props.search?.trim()
+        ? {}
+        : initHiddenPaths(props.deep, props.collapsedNodeLength, manualCollapse);
+    });
 
     watch(
       () => props.deep,
