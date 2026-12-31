@@ -23,7 +23,7 @@ const cssLoader = {
 
 module.exports = {
   entry: {
-    app: './example/main.js',
+    app: './example/main.ts',
   },
   output: {
     path: config.build.assetsRoot,
