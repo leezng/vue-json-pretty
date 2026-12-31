@@ -5,14 +5,11 @@ const text = JSON.stringify({ a: 1 });
 context('Test', () => {
   it('Can pretty json', () => {
     cy.visit('/');
-    cy.get('.vjs-tree');
-
     cy.get('textarea')
       .first()
       .clear()
-      // .type('"string"')
-      .type(text);
-    // .should('have.value', '{"a":1}');
-    // cy.get('.vjs-tree')
+      .type(text, { parseSpecialCharSequences: false })
+      .should('have.value', text);
+    cy.get('[data-vjs-path="root.a"]').should('contain', '1');
   });
 });

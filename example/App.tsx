@@ -1,4 +1,5 @@
 import { defineComponent, reactive, provide, onMounted, watch } from 'vue';
+import { darkModeKey } from './useDarkMode';
 import Basic from './Basic.vue';
 import VirtualList from './VirtualList.vue';
 import SelectControl from './SelectControl.vue';
@@ -52,7 +53,7 @@ export default defineComponent({
       isDarkMode: window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches,
     });
 
-    provide('darkModeState', globalDarkModeState);
+    provide(darkModeKey, globalDarkModeState);
 
     const onActiveChange = (key: string) => {
       state.activeKey = key;
@@ -89,7 +90,7 @@ export default defineComponent({
     const { state, onActiveChange, toggleDarkMode, globalDarkModeState } = this;
 
     return (
-      <div class={`example ${state.isDarkMode ? 'dark-mode' : ''}`}>
+      <div class={`example ${globalDarkModeState.isDarkMode ? 'dark-mode' : ''}`}>
         <h1>Vue Json Pretty</h1>
         <p>
           Welcome to the demo space of Vue Json Pretty, here we provide the following different

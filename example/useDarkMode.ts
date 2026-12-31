@@ -1,7 +1,10 @@
-import { inject, ref, watch } from 'vue';
+import { inject, reactive, ref, watch } from 'vue';
+import type { InjectionKey } from 'vue';
+
+export const darkModeKey: InjectionKey<{ isDarkMode: boolean }> = Symbol('darkModeState');
 
 export function useDarkMode() {
-  const darkModeState = inject('darkModeState');
+  const darkModeState = inject(darkModeKey, () => reactive({ isDarkMode: false }), true);
   const globalDarkModeState = ref(darkModeState.isDarkMode);
   const localDarkMode = ref(darkModeState.isDarkMode ? 'dark' : 'light');
 
